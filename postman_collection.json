@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "test-task-backend-api",
+    "name": "Test Task Backend API",
+    "description": "Complete API collection for the Express.js TypeScript backend with LRU cache and async queue",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "1"]
+            },
+            "description": "Get a user by ID. First call will be uncached, subsequent calls will be cached."
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID (User 2)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "2"]
+            },
+            "description": "Get user with ID 2"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID (User 3)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "3"]
+            },
+            "description": "Get user with ID 3"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID (Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "999"]
+            },
+            "description": "Get a non-existent user (should return 404)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID (Invalid ID)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/invalid",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "invalid"]
+            },
+            "description": "Get user with invalid ID (should return 400)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"name\": \"Bob Wilson\",\n  \"email\": \"bob@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Create a new user. The user will be immediately cached."
+          },
+          "response": []
+        },
+        {
+          "name": "Create User (Duplicate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"Duplicate User\",\n  \"email\": \"duplicate@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Try to create a user with an existing ID (should return 409)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create User (Missing Fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 5,\n  \"name\": \"Incomplete User\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Try to create a user with missing fields (should return 400)"
+          },
+          "response": []
+        }
+      ],
+      "description": "User management endpoints"
+    },
+    {
+      "name": "Cache",
+      "item": [
+        {
+          "name": "Get Cache Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cache-status",
+              "host": ["{{baseUrl}}"],
+              "path": ["cache-status"]
+            },
+            "description": "Get cache statistics including size, hits, misses, and average response time"
+          },
+          "response": []
+        },
+        {
+          "name": "Clear Cache",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cache",
+              "host": ["{{baseUrl}}"],
+              "path": ["cache"]
+            },
+            "description": "Clear the cache and reset metrics"
+          },
+          "response": []
+        }
+      ],
+      "description": "Cache management endpoints"
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Health check endpoint"
+          },
+          "response": []
+        }
+      ],
+      "description": "Health check endpoint"
+    },
+    {
+      "name": "Rate Limiting Tests",
+      "item": [
+        {
+          "name": "Test Rate Limit (10 requests)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "1"]
+            },
+            "description": "Make 10 requests quickly to test 60-second rate limit. 11th request should return 429."
+          },
+          "response": []
+        },
+        {
+          "name": "Test Rate Limit (5 requests)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "1"]
+            },
+            "description": "Make 5 requests quickly to test 10-second rate limit. 6th request should return 429."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints to test rate limiting (10 req/60s and 5 req/10s)"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
